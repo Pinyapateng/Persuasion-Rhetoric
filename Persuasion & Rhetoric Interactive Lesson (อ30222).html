@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน่วยที่ 3: Persuasion & Rhetoric | อ30222</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .font-en {
+            font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+        }
+        .tab-active {
+            background-color: #4f46e5;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
+        .card-hover {
+            transition: all 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+        }
+        .ad-poster {
+            background-size: cover;
+            background-position: center;
+        }
+        .score-badge-bg {
+            background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Header & Teacher Info -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 to-sky-500 text-white flex items-center justify-center font-bold text-lg shadow-md shrink-0">
+                    อ
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">รายวิชา อ30222</span>
+                        <span class="text-xs font-medium text-slate-500">ม.4 | เวลา 6 ชม. | 10 คะแนน</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight mt-0.5">
+                        หน่วยที่ 3: Persuasion & Rhetoric
+                    </h1>
+                </div>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-600 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200 flex items-center gap-2.5">
+                <svg class="w-5 h-5 text-indigo-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                </svg>
+                <div class="leading-snug">
+                    <div class="font-semibold text-slate-800">ครูผู้สอน: นางสาวภิญญาพัชญ์ คบด่านกลาง</div>
+                    <div class="text-xs text-slate-500">ครู วิทยฐานะชำนาญการพิเศษ • โรงเรียนเตรียมอุดมศึกษาน้อมเกล้านครราชสีมา</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Student Identity Bar -->
+    <section class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-sky-900 text-white py-5 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base sm:text-lg font-semibold flex items-center gap-2">
+                        <span>📝</span> ข้อมูลนักเรียน (สำหรับแสดงผลบนใบสรุปคะแนนแคปส่งครู)
+                    </h2>
+                    <p class="text-xs sm:text-sm text-indigo-200 mt-0.5">กรอกชื่อ ชั้น และเลขที่ ก่อนเริ่มทำแบบฝึกหัดและแบบทดสอบหลังเรียน</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 w-full lg:w-auto lg:min-w-[600px]">
+                    <div class="sm:col-span-6">
+                        <label class="block text-xs text-indigo-200 mb-1">ชื่อ - นามสกุล</label>
+                        <input id="studentName" type="text" placeholder="เช่น ด.ช.รักเรียน ขยันยิ่ง" oninput="updateStudentProfile()"
+                            class="w-full px-3.5 py-2 rounded-lg text-slate-900 bg-white/95 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 text-sm font-medium shadow-inner">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label class="block text-xs text-indigo-200 mb-1">ชั้นมัธยมศึกษาปีที่</label>
+                        <select id="studentClass" onchange="updateStudentProfile()"
+                            class="w-full px-3 py-2 rounded-lg text-slate-900 bg-white/95 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 text-sm font-medium shadow-inner">
+                            <option value="ม.4/1">ม.4/1</option>
+                            <option value="ม.4/2">ม.4/2</option>
+                            <option value="ม.4/3">ม.4/3</option>
+                            <option value="ม.4/4">ม.4/4</option>
+                            <option value="ม.4/5">ม.4/5</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label class="block text-xs text-indigo-200 mb-1">เลขที่</label>
+                        <input id="studentNumber" type="number" min="1" max="60" placeholder="เลขที่" oninput="updateStudentProfile()"
+                            class="w-full px-3.5 py-2 rounded-lg text-slate-900 bg-white/95 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 text-sm font-medium shadow-inner">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white border-b border-slate-200 sticky top-[104px] md:top-[73px] z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex overflow-x-auto gap-2 py-3 no-scrollbar" role="tablist">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn tab-active px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 border border-transparent">
+                    <span>🎯</span> ภาพรวม & แผนการเรียน
+                </button>
+                <button onclick="switchTab('week1')" id="tab-week1" class="tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
+                    <span>🔍</span> สัปดาห์ที่ 1: Rhetorical Triangle
+                </button>
+                <button onclick="switchTab('week2')" id="tab-week2" class="tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
+                    <span>🧩</span> สัปดาห์ที่ 2: Ad Anatomy (6 ส่วน)
+                </button>
+                <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
+                    <span>🔊</span> คำศัพท์ยาก (กดฟังเสียง)
+                </button>
+                <button onclick="switchTab('exercise')" id="tab-exercise" class="tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
+                    <span>✍️</span> แบบฝึกหัด (ส่งคะแนน)
+                </button>
+                <button onclick="switchTab('posttest')" id="tab-posttest" class="tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
+                    <span>🏆</span> ข้อสอบหลังเรียน (ส่งคะแนน)
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Custom Toast / Message Box (No alert()) -->
+        <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+            <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 max-w-sm border border-slate-700">
+                <span id="toastIcon" class="text-xl">💡</span>
+                <p id="toastMessage" class="text-sm font-medium"></p>
+            </div>
+        </div>
+
+        <!-- ================= TAB 1: OVERVIEW ================= -->
+        <section id="panel-overview" class="tab-panel space-y-8">
+            <!-- Hero Banner -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">
+                            <span>✨</span> การอ่านภาษาอังกฤษเชิงวิจารณ์ (อ30222)
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+                            ถอดรหัสศิลปะแห่งการจูงใจ<br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-sky-500">Persuasion & Rhetoric</span>
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            ในยุคที่สื่อโฆษณาล้อมรอบตัวเราทุกวินาที การอ่านแบบ <strong class="text-slate-800">Critical Reading</strong> จะช่วยให้เรารู้เท่าทันว่าแบรนด์ใช้ภาษา ภาพ สถิติ และอารมณ์อย่างไรในการ “ป้ายยา” ให้เราคล้อยตาม พร้อมทั้งฝึกสร้างโฆษณาภาษาอังกฤษอย่างมีจริยธรรมและน่าเชื่อถือ
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="switchTab('week1')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md transition flex items-center gap-2">
+                                เริ่มเรียนสัปดาห์ที่ 1 <span>→</span>
+                            </button>
+                            <button onclick="switchTab('vocab')" class="px-5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-semibold text-sm transition flex items-center gap-2">
+                                <span>🔊</span> ทบทวนคำศัพท์ก่อนเรียน
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5">
+                        <!-- Rhetorical Triangle SVG Graphic -->
+                        <div class="bg-gradient-to-br from-slate-50 to-indigo-50 rounded-2xl p-6 border border-indigo-100 flex flex-col items-center">
+                            <svg viewBox="0 0 360 270" class="w-full max-w-[340px] h-auto">
+                                <defs>
+                                    <linearGradient id="triGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#4f46e5;stop-opacity:0.15" />
+                                        <stop offset="100%" style="stop-color:#0ea5e9;stop-opacity:0.15" />
+                                    </linearGradient>
+                                </defs>
+                                <polygon points="180,35 45,235 315,235" fill="url(#triGrad)" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round" />
+                                <!-- Center text -->
+                                <text x="180" y="155" text-anchor="middle" fill="#1e293b" font-size="16" font-weight="800">Rhetorical</text>
+                                <text x="180" y="175" text-anchor="middle" fill="#4f46e5" font-size="15" font-weight="700">Triangle</text>
+                                <text x="180" y="195" text-anchor="middle" fill="#64748b" font-size="11">การจูงใจในโฆษณา</text>
+                                <!-- Top: Ethos -->
+                                <g onclick="speakText('Ethos')" class="cursor-pointer hover:opacity-85 transition">
+                                    <circle cx="180" cy="35" r="24" fill="#4f46e5" />
+                                    <text x="180" y="40" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">ETHOS</text>
+                                </g>
+                                <text x="180" y="10" text-anchor="middle" fill="#312e81" font-size="12" font-weight="700">ความน่าเชื่อถือ / ผู้เชี่ยวชาญ</text>
+                                <!-- Bottom Left: Pathos -->
+                                <g onclick="speakText('Pathos')" class="cursor-pointer hover:opacity-85 transition">
+                                    <circle cx="45" cy="235" r="24" fill="#e11d48" />
+                                    <text x="45" y="240" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">PATHOS</text>
+                                </g>
+                                <text x="58" y="266" text-anchor="middle" fill="#9f1239" font-size="12" font-weight="700">อารมณ์ / ความรู้สึก</text>
+                                <!-- Bottom Right: Logos -->
+                                <g onclick="speakText('Logos')" class="cursor-pointer hover:opacity-85 transition">
+                                    <circle cx="315" cy="235" r="24" fill="#0284c7" />
+                                    <text x="315" y="240" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">LOGOS</text>
+                                </g>
+                                <text x="302" y="266" text-anchor="middle" fill="#075985" font-size="12" font-weight="700">เหตุผล / สถิติ / ตัวเลข</text>
+                            </svg>
+                            <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
+                                <button onclick="speakText('Ethos')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-indigo-100 hover:bg-indigo-600 text-indigo-700 hover:text-white transition">🔊 Ethos</button>
+                                <button onclick="speakText('Pathos')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white transition">🔊 Pathos</button>
+                                <button onclick="speakText('Logos')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-sky-100 hover:bg-sky-600 text-sky-700 hover:text-white transition">🔊 Logos</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Outcomes -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-hover">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center mb-4">ข้อ 3</div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">ผลการเรียนรู้ข้อที่ 3</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        ตีความการใช้ภาษาเพื่อจูงใจ (<strong>Rhetorical Triangle</strong>) และผลกระทบของสถานการณ์ปัจจุบันที่มีต่องานเขียน (<strong>The Writing Situation’s Effect</strong>) ได้อย่างถูกต้อง
+                    </p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm card-hover">
+                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 font-bold flex items-center justify-center mb-4">ข้อ 10</div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">ผลการเรียนรู้ข้อที่ 10</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        อภิปรายโครงสร้าง องค์ประกอบและการยกตัวอย่างประกอบในบทอ่าน (<strong>Components, construction, decomposition with samples</strong>) ทำให้ข้อมูลน่าเชื่อถือเพื่อสร้างแรงจูงใจให้คล้อยตามบทความได้อย่างมีเหตุผล
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3-Week Structure & Grading Table -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                    <span>📅</span> โครงสร้างการจัดการเรียนรู้ 3 สัปดาห์ (6 ชั่วโมง)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+                    <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+                        <span class="text-xs font-bold text-indigo-700 uppercase">สัปดาห์ที่ 1 (ชั่วโมงที่ 1–2)</span>
+                        <h4 class="font-bold text-slate-900 mt-1 mb-2">Decoding Real-World Ads</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">วิเคราะห์การใช้ Ethos, Pathos, Logos และบริบทสังคมจากโฆษณาจริง (ยาสีฟัน, สิ่งแวดล้อม, เครื่องดื่ม/Gadget) พร้อมกิจกรรมกลุ่ม</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-sky-50/70 border border-sky-100">
+                        <span class="text-xs font-bold text-sky-700 uppercase">สัปดาห์ที่ 2 (ชั่วโมงที่ 3–4)</span>
+                        <h4 class="font-bold text-slate-900 mt-1 mb-2">Essential Components of an Ad</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">ผ่าโครงสร้างโฆษณา 6 ส่วนประกอบ (Ad Anatomy) ฝึกเขียนร่าง Ad Blueprint สำหรับสินค้าสมมติของกลุ่ม</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                        <span class="text-xs font-bold text-emerald-700 uppercase">สัปดาห์ที่ 3 (ชั่วโมงที่ 5–6)</span>
+                        <h4 class="font-bold text-slate-900 mt-1 mb-2">Create & Pitch Your Own Ad</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">จัดทำโปสเตอร์/สไลด์โฆษณาภาษาอังกฤษ นำเสนอ 2 ช่วง (The Ad & The Breakdown) พร้อมโหวตและสะท้อนคิด</p>
+                    </div>
+                </div>
+
+                <h4 class="text-base font-bold text-slate-900 mb-3">📊 เกณฑ์การวัดและประเมินผล (รวม 10 คะแนน)</h4>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
+                            <tr>
+                                <th class="px-4 py-3">รายการประเมิน</th>
+                                <th class="px-4 py-3">วิธีการ / เครื่องมือ</th>
+                                <th class="px-4 py-3 text-center">คะแนน</th>
+                                <th class="px-4 py-3 text-center">ผลการเรียนรู้</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="px-4 py-3 font-medium text-slate-900">1. ใบงานวิเคราะห์ตัวอย่างโฆษณา (สัปดาห์ที่ 1)</td>
+                                <td class="px-4 py-3 text-slate-600">ใบงานถอดรหัส Ethos/Pathos/Logos และบริบท</td>
+                                <td class="px-4 py-3 text-center font-bold text-indigo-600">2</td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-xs font-semibold">ข้อ 3</span></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-medium text-slate-900">2. ร่างโครงสร้างโฆษณา (Ad Blueprint - สัปดาห์ที่ 2)</td>
+                                <td class="px-4 py-3 text-slate-600">ตรวจความครบถ้วนของ 6 องค์ประกอบก่อนทำจริง</td>
+                                <td class="px-4 py-3 text-center font-bold text-indigo-600">2</td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-xs font-semibold">ข้อ 10</span></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-medium text-slate-900">3. ชิ้นงานโฆษณา + การนำเสนอส่วนประกอบ (สัปดาห์ที่ 3)</td>
+                                <td class="px-4 py-3 text-slate-600">Rubric: ความถูกต้องขององค์ประกอบ (2) • ภาษาและหลักฐาน (2) • การนำเสนอและจริยธรรม (2)</td>
+                                <td class="px-4 py-3 text-center font-bold text-indigo-600">6</td>
+                                <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-xs font-semibold">ข้อ 3, 10</span></td>
+                            </tr>
+                            <tr class="bg-slate-50 font-bold">
+                                <td class="px-4 py-3 text-slate-900" colspan="2">รวมทั้งหมด</td>
+                                <td class="px-4 py-3 text-center text-indigo-700 text-base">10 คะแนน</td>
+                                <td class="px-4 py-3"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: WEEK 1 ================= -->
+        <section id="panel-week1" class="tab-panel hidden space-y-8">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-100 text-indigo-700">สัปดาห์ที่ 1 (ชั่วโมงที่ 1–2)</span>
+                <h2 class="text-2xl font-bold text-slate-900 mt-3 mb-2">Decoding Real-World Ads (Rhetorical Triangle & Context)</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    จุดประสงค์: นักเรียนสามารถวิเคราะห์การใช้ <strong>Ethos, Pathos, Logos</strong> และบริบทสังคมจากตัวอย่างโฆษณาจริงได้
+                </p>
+
+                <!-- 3 Appeals Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
+                    <div class="rounded-2xl p-5 bg-indigo-50 border border-indigo-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="font-en font-extrabold text-indigo-700 text-lg">ETHOS</span>
+                                <button onclick="speakText('Ethos')" class="bg-white hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 px-2.5 py-0.5 rounded-full text-xs font-bold transition">🔊 ฟัง</button>
+                            </div>
+                            <span class="text-2xl">👨‍⚕️</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm mb-1">ความน่าเชื่อถือ / ผู้เชี่ยวชาญ</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            อ้างอิงแพทย์ ผู้เชี่ยวชาญ บุคคลมีชื่อเสียง ใบรับรอง หรือแบรนด์ที่คนไว้วางใจมานาน เพื่อให้คนเชื่อว่า “ของชิ้นนี้ดีจริง”
+                        </p>
+                    </div>
+                    <div class="rounded-2xl p-5 bg-rose-50 border border-rose-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="font-en font-extrabold text-rose-700 text-lg">PATHOS</span>
+                                <button onclick="speakText('Pathos')" class="bg-white hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-2.5 py-0.5 rounded-full text-xs font-bold transition">🔊 ฟัง</button>
+                            </div>
+                            <span class="text-2xl">💖</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm mb-1">อารมณ์ / ความรู้สึก</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            เล่นกับความรัก ความกลัว ความห่วงใย ความเท่ หรือความสงสาร เพื่อให้ผู้บริโภคเกิดความรู้สึกร่วมและตัดสินใจซื้อทันที
+                        </p>
+                    </div>
+                    <div class="rounded-2xl p-5 bg-sky-50 border border-sky-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="font-en font-extrabold text-sky-700 text-lg">LOGOS</span>
+                                <button onclick="speakText('Logos')" class="bg-white hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 px-2.5 py-0.5 rounded-full text-xs font-bold transition">🔊 ฟัง</button>
+                            </div>
+                            <span class="text-2xl">📊</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm mb-1">เหตุผล / ตัวเลข / สถิติ</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            ใช้ตัวเลข ผลทดสอบทางวิทยาศาสตร์ สถิติ หรือการเปรียบเทียบที่พิสูจน์ได้ ทำให้โฆษณาดูมีเหตุผลและน่าเชื่อถือ
+                        </p>
+                    </div>
+                </div>
+
+                <!-- The Writing Situation's Effect -->
+                <div class="mt-6 p-5 rounded-2xl bg-amber-50 border border-amber-200">
+                    <h3 class="font-bold text-amber-900 text-base flex items-center gap-2 mb-2">
+                        <span>🌍</span> The Writing Situation’s Effect (ผลกระทบของสถานการณ์ปัจจุบัน)
+                    </h3>
+                    <p class="text-sm text-amber-800 leading-relaxed">
+                        ทำไมโฆษณายุคปัจจุบันถึงเปลี่ยนจากการขาย “คุณสมบัติตรง ๆ” (เช่น ราคาถูก ซักสะอาด) มาเป็นการขาย <strong>ไลฟ์สไตล์ ความรักษ์โลก (Eco-friendly) สุขภาพ หรือความสะดวกสบาย</strong>? เพราะผู้บริโภคยุคใหม่ให้ความสำคัญกับปัญหาสิ่งแวดล้อม ความเครียดในชีวิตประจำวัน และภาพลักษณ์บนโซเชียลมีเดีย แบรนด์จึงต้องปรับข้อความให้สอดคล้องกับบริบทสังคมในขณะนั้น
+                    </p>
+                </div>
+            </div>
+
+            <!-- Visual Ad Samples Gallery -->
+            <div>
+                <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <span>🖼️</span> ตัวอย่างโฆษณาที่ใช้สอนในชั้นเรียน (Ad Samples) — กดฟังเสียงอ่านได้
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                    <!-- Ad Sample 1: Toothpaste/Skincare (Ethos + Logos) -->
+                    <article class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm card-hover flex flex-col">
+                        <!-- Custom Styled Graphic Poster -->
+                        <div class="relative p-6 bg-gradient-to-br from-sky-600 via-cyan-600 to-teal-500 text-white min-h-[290px] flex flex-col justify-between overflow-hidden">
+                            <div class="absolute -right-8 -top-8 w-36 h-36 bg-white/10 rounded-full blur-xl"></div>
+                            <div class="relative z-10 flex items-center justify-between">
+                                <span class="font-en text-xs font-bold tracking-widest uppercase bg-white/20 px-2.5 py-1 rounded-full">DermaPure+</span>
+                                <span class="text-xs font-semibold bg-emerald-400/30 border border-emerald-200/40 px-2 py-0.5 rounded-full">Ethos + Logos</span>
+                            </div>
+                            <div class="relative z-10 my-3 text-center">
+                                <!-- Detailed SVG Skincare Dropper & Medical Shield Illustration -->
+                                <svg class="w-28 h-28 mx-auto mb-2 drop-shadow-lg" viewBox="0 0 120 120" fill="none">
+                                    <circle cx="60" cy="60" r="52" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-dasharray="4 4"/>
+                                    <!-- Bottle -->
+                                    <rect x="44" y="42" width="32" height="54" rx="10" fill="#ffffff" fill-opacity="0.95"/>
+                                    <rect x="48" y="54" width="24" height="24" rx="4" fill="#e0f2fe"/>
+                                    <path d="M56 66 H64 M60 62 V70" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+                                    <!-- Dropper Cap -->
+                                    <rect x="52" y="34" width="16" height="9" rx="2" fill="#0f172a"/>
+                                    <path d="M55 34 V24 C55 20.686 57.239 18 60 18 C62.761 18 65 20.686 65 24 V34" fill="#38bdf8"/>
+                                    <!-- Sparkles -->
+                                    <path d="M26 42 L29 36 L32 42 L38 45 L32 48 L29 54 L26 48 L20 45 Z" fill="#fde047"/>
+                                    <path d="M90 28 L92 24 L94 28 L98 30 L94 32 L92 36 L90 32 L86 30 Z" fill="#ffffff"/>
+                                    <!-- Badge -->
+                                    <circle cx="86" cy="78" r="16" fill="#10b981" stroke="#ffffff" stroke-width="2.5"/>
+                                    <text x="86" y="76" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800">9/10</text>
+                                    <text x="86" y="85" text-anchor="middle" fill="#d1fae5" font-size="5.5" font-weight="700">DR. APPROVED</text>
+                                </svg>
+                                <p class="font-en text-base sm:text-lg font-extrabold leading-snug">
+                                    “Clinically proven to reduce sensitivity in <span class="text-amber-300 underline decoration-2">7 days</span>. Recommended by <span class="text-amber-300 underline decoration-2">9 out of 10 dermatologists</span>.”
+                                </p>
+                            </div>
+                            <div class="relative z-10 flex items-center justify-between text-xs text-sky-100">
+                                <span>Lab Tested Formula</span>
+                                <button onclick="speakText('Clinically proven to reduce sensitivity in 7 days. Recommended by 9 out of 10 dermatologists.')" class="bg-white/20 hover:bg-white/30 text-white px-3 py-1 rounded-full font-semibold flex items-center gap-1 transition">
+                                    🔊 ฟังเสียง
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 space-y-3">
+                            <h4 class="font-bold text-slate-900">1. โฆษณายาสีฟัน / สกินแคร์</h4>
+                            <div class="space-y-2 text-xs text-slate-600">
+                                <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-100">
+                                    <strong class="text-indigo-700">Ethos:</strong> อ้างอิงแพทย์ผิวหนัง (<span class="font-en">dermatologists</span>) และผ่านการทดสอบทางคลินิก
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-100">
+                                    <strong class="text-sky-700">Logos:</strong> ใช้ตัวเลขชัดเจน (<span class="font-en">7 days</span>, <span class="font-en">9 out of 10</span>) เพื่อพิสูจน์ผลลัพธ์
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Ad Sample 2: Environmental Campaign (Pathos) -->
+                    <article class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm card-hover flex flex-col">
+                        <div class="relative p-6 bg-gradient-to-br from-slate-900 via-blue-950 to-rose-900 text-white min-h-[290px] flex flex-col justify-between overflow-hidden">
+                            <div class="absolute -left-8 bottom-0 w-40 h-40 bg-rose-500/20 rounded-full blur-2xl"></div>
+                            <div class="relative z-10 flex items-center justify-between">
+                                <span class="font-en text-xs font-bold tracking-widest uppercase bg-white/15 px-2.5 py-1 rounded-full">SaveOurOcean</span>
+                                <span class="text-xs font-semibold bg-rose-500/40 border border-rose-300/40 px-2 py-0.5 rounded-full">Pathos Focus</span>
+                            </div>
+                            <div class="relative z-10 my-3 text-center">
+                                <!-- Detailed SVG Ocean & Turtle / Plastic Illustration -->
+                                <svg class="w-28 h-28 mx-auto mb-2 drop-shadow-lg" viewBox="0 0 120 120" fill="none">
+                                    <circle cx="60" cy="60" r="52" fill="rgba(14,165,233,0.18)" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                                    <!-- Moon/Sun glow -->
+                                    <circle cx="60" cy="36" r="14" fill="#fb7185" fill-opacity="0.85"/>
+                                    <!-- Plastic bottle silhouette floating -->
+                                    <g transform="translate(68,48) rotate(28)">
+                                        <rect x="0" y="6" width="14" height="22" rx="4" fill="rgba(255,255,255,0.35)" stroke="#ffffff" stroke-width="1.5"/>
+                                        <rect x="4" y="0" width="6" height="6" rx="1" fill="#e2e8f0"/>
+                                    </g>
+                                    <!-- Sea Waves -->
+                                    <path d="M12 68 Q28 56 44 68 T76 68 T108 68 V100 Q60 120 12 100 Z" fill="#0369a1" fill-opacity="0.85"/>
+                                    <path d="M10 80 Q30 70 50 80 T90 80 T112 80 V102 Q60 122 10 102 Z" fill="#0c4a6e"/>
+                                    <!-- Alert Heart -->
+                                    <path d="M40 50 C40 44 33 42 30 47 C27 42 20 44 20 50 C20 57 30 63 30 63 C30 63 40 57 40 50 Z" fill="#f43f5e"/>
+                                </svg>
+                                <p class="font-en text-base sm:text-lg font-extrabold leading-snug">
+                                    “Every minute, one truckload of plastic enters our ocean. Will you let your children inherit a <span class="text-rose-300 italic">dying sea</span>?”
+                                </p>
+                            </div>
+                            <div class="relative z-10 flex items-center justify-between text-xs text-slate-300">
+                                <span>Act Now Before It's Too Late</span>
+                                <button onclick="speakText('Every minute, one truckload of plastic enters our ocean. Will you let your children inherit a dying sea?')" class="bg-white/20 hover:bg-white/30 text-white px-3 py-1 rounded-full font-semibold flex items-center gap-1 transition">
+                                    🔊 ฟังเสียง
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 space-y-3">
+                            <h4 class="font-bold text-slate-900">2. โฆษณารณรงค์สิ่งแวดล้อม</h4>
+                            <div class="space-y-2 text-xs text-slate-600">
+                                <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-100">
+                                    <strong class="text-rose-700">Pathos:</strong> สร้างภาพความสูญเสียและความห่วงใยอนาคตของลูกหลานด้วยคำว่า <span class="font-en italic">“dying sea”</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-slate-700">Context:</strong> ตอบโจทย์กระแสวิกฤตขยะพลาสติกและภาวะโลกร้อนในปัจจุบัน
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Ad Sample 3: Gadget (Pathos + Bandwagon) -->
+                    <article class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm card-hover flex flex-col">
+                        <div class="relative p-6 bg-gradient-to-br from-violet-700 via-purple-600 to-fuchsia-500 text-white min-h-[290px] flex flex-col justify-between overflow-hidden">
+                            <div class="absolute right-0 bottom-0 w-36 h-36 bg-yellow-300/20 rounded-full blur-2xl"></div>
+                            <div class="relative z-10 flex items-center justify-between">
+                                <span class="font-en text-xs font-bold tracking-widest uppercase bg-white/20 px-2.5 py-1 rounded-full">SoundX Pro</span>
+                                <span class="text-xs font-semibold bg-amber-400/30 border border-amber-200/40 px-2 py-0.5 rounded-full">Pathos + Bandwagon</span>
+                            </div>
+                            <div class="relative z-10 my-3 text-center">
+                                <!-- Detailed SVG Headphones & Sound Waves Illustration -->
+                                <svg class="w-28 h-28 mx-auto mb-2 drop-shadow-lg" viewBox="0 0 120 120" fill="none">
+                                    <circle cx="60" cy="60" r="52" fill="rgba(255,255,255,0.12)"/>
+                                    <!-- Sound wave rings -->
+                                    <path d="M16 48 Q10 60 16 72" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M104 48 Q110 60 104 72" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+                                    <!-- Headband -->
+                                    <path d="M30 62 V54 C30 35.222 43.431 20 60 20 C76.569 20 90 35.222 90 54 V62" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+                                    <path d="M30 62 V54 C30 35.222 43.431 20 60 20 C76.569 20 90 35.222 90 54 V62" stroke="#e9d5ff" stroke-width="3" stroke-linecap="round"/>
+                                    <!-- Left Earcup -->
+                                    <rect x="22" y="54" width="18" height="34" rx="9" fill="#1e1b4b" stroke="#fde047" stroke-width="2.5"/>
+                                    <rect x="34" y="58" width="6" height="26" rx="3" fill="#c084fc"/>
+                                    <!-- Right Earcup -->
+                                    <rect x="80" y="54" width="18" height="34" rx="9" fill="#1e1b4b" stroke="#fde047" stroke-width="2.5"/>
+                                    <rect x="80" y="58" width="6" height="26" rx="3" fill="#c084fc"/>
+                                    <!-- Music bars -->
+                                    <rect x="50" y="64" width="4" height="14" rx="2" fill="#fde047"/>
+                                    <rect x="58" y="56" width="4" height="30" rx="2" fill="#ffffff"/>
+                                    <rect x="66" y="62" width="4" height="18" rx="2" fill="#fde047"/>
+                                </svg>
+                                <p class="font-en text-base sm:text-lg font-extrabold leading-snug">
+                                    “Upgrade your everyday vibe. Join <span class="text-yellow-300">millions of creators</span> switching to SoundX.”
+                                </p>
+                            </div>
+                            <div class="relative z-10 flex items-center justify-between text-xs text-purple-100">
+                                <span>Trending Worldwide</span>
+                                <button onclick="speakText('Upgrade your everyday vibe. Join millions of creators switching to SoundX.')" class="bg-white/20 hover:bg-white/30 text-white px-3 py-1 rounded-full font-semibold flex items-center gap-1 transition">
+                                    🔊 ฟังเสียง
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 space-y-3">
+                            <h4 class="font-bold text-slate-900">3. โฆษณาเครื่องดื่ม / Gadget</h4>
+                            <div class="space-y-2 text-xs text-slate-600">
+                                <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-100">
+                                    <strong class="text-purple-700">Pathos:</strong> ขายความรู้สึกเท่ ทันสมัย และไลฟ์สไตล์ที่ดีขึ้น (<span class="font-en">everyday vibe</span>)
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-100">
+                                    <strong class="text-amber-700">Bandwagon:</strong> กระตุ้นให้ทำตามกระแสคนส่วนใหญ่ (<span class="font-en">Join millions of creators</span>)
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: WEEK 2 ================= -->
+        <section id="panel-week2" class="tab-panel hidden space-y-8">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-700">สัปดาห์ที่ 2 (ชั่วโมงที่ 3–4)</span>
+                <h2 class="text-2xl font-bold text-slate-900 mt-3 mb-2">Essential Components of an Effective Ad (Ad Anatomy)</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    โฆษณาที่ทรงพลังและน่าเชื่อถือประกอบด้วย <strong>6 ส่วนประกอบหลัก</strong> นักเรียนควรตรวจสอบให้ครบทั้ง 6 ส่วนในการร่าง <em>Ad Blueprint</em> เพื่อนำไปทำชิ้นงานในสัปดาห์ที่ 3
+                </p>
+
+                <!-- 6 Anatomy Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 card-hover">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+                            <h3 class="font-en font-bold text-slate-900">Headline / Hook</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">พาดหัวสั้น ๆ ดึงดูดสายตาใน 3 วินาทีแรก เช่น คำถามกระตุกใจ หรือสัญญาที่ชัดเจน</p>
+                    </div>
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 card-hover">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+                            <h3 class="font-en font-bold text-slate-900">Target Audience & Context</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">ระบุชัดเจนว่าขายใคร (เช่น นักเรียน ม.4, วัยทำงาน) และตอบโจทย์สถานการณ์ปัจจุบันเรื่องใด</p>
+                    </div>
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 card-hover">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+                            <h3 class="font-en font-bold text-slate-900">Body Copy / Claim & Evidence</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">ข้อเรียกร้องหลัก + หลักฐานหรือตัวอย่างสนับสนุน เช่น สถิติ รีวิว ผลทดสอบจริง</p>
+                    </div>
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 card-hover">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-7 h-7 rounded-lg bg-sky-600 text-white text-xs font-bold flex items-center justify-center">4</span>
+                            <h3 class="font-en font-bold text-slate-900">Rhetorical Appeal</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">กลวิธีที่ใช้ในการจูงใจ แนะนำให้เลือกใช้อย่างน้อย 2 ใน 3 ด้านของ Ethos, Pathos, Logos</p>
+                    </div>
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 card-hover">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-7 h-7 rounded-lg bg-sky-600 text-white text-xs font-bold flex items-center justify-center">5</span>
+                            <h3 class="font-en font-bold text-slate-900">Loaded Language / Visual Tone</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">คำที่เร้าความรู้สึก (เช่น <span class="font-en font-semibold">revolutionary, effortless, instant, eco-friendly</span>) และโทนสี/ภาพที่สื่ออารมณ์</p>
+                    </div>
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 card-hover">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-7 h-7 rounded-lg bg-sky-600 text-white text-xs font-bold flex items-center justify-center">6</span>
+                            <h3 class="font-en font-bold text-slate-900">Call to Action (CTA)</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">ประโยคกระตุ้นให้ลงมือทำทันที เช่น <span class="font-en font-semibold">“Try it free for 14 days!”</span>, <span class="font-en font-semibold">“Switch today!”</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guided Decomposition Example: EcoBottle -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <h3 class="text-xl font-bold text-slate-900 mb-5 flex items-center gap-2">
+                    <span>🔬</span> ตัวอย่างการผ่าโครงสร้างโฆษณาแบบเต็ม (Guided Decomposition): EcoBottle
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Mock EcoBottle Poster -->
+                    <div class="lg:col-span-5 rounded-3xl p-7 bg-gradient-to-br from-emerald-700 via-teal-600 to-green-500 text-white shadow-lg relative overflow-hidden">
+                        <div class="absolute -right-6 -top-6 w-32 h-32 bg-white/10 rounded-full blur-xl"></div>
+                        <div class="relative z-10 flex items-center justify-between">
+                            <span class="font-en text-xs font-bold uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full">EcoBottle 2026</span>
+                            <span class="text-xs font-semibold bg-amber-300/25 border border-amber-200/40 px-2.5 py-0.5 rounded-full">100% Recycled</span>
+                        </div>
+                        <!-- EcoBottle SVG Illustration -->
+                        <div class="relative z-10 flex justify-center my-4">
+                            <svg class="w-28 h-28 drop-shadow-xl" viewBox="0 0 120 120" fill="none">
+                                <circle cx="60" cy="60" r="50" fill="rgba(255,255,255,0.14)"/>
+                                <!-- Bottle Body -->
+                                <rect x="44" y="34" width="32" height="64" rx="10" fill="#f8fafc"/>
+                                <rect x="44" y="54" width="32" height="24" fill="#10b981"/>
+                                <!-- Cap -->
+                                <rect x="49" y="20" width="22" height="12" rx="4" fill="#064e3b"/>
+                                <path d="M53 20 V15 C53 12 67 12 67 15 V20" stroke="#fde047" stroke-width="3" fill="none"/>
+                                <!-- Leaf icon on bottle -->
+                                <path d="M60 72 C53 68 53 60 60 58 C67 60 67 68 60 72 Z" fill="#ffffff"/>
+                                <!-- Ice cubes / droplets -->
+                                <circle cx="30" cy="48" r="5" fill="#bae6fd"/>
+                                <circle cx="88" cy="42" r="4" fill="#fde047"/>
+                                <circle cx="92" cy="76" r="6" fill="#a7f3d0"/>
+                            </svg>
+                        </div>
+                        <h4 class="relative z-10 font-en text-2xl font-extrabold leading-tight">
+                            Ditch Single-Use Plastic. Stay Cold for 24 Hours!
+                        </h4>
+                        <p class="font-en text-sm text-emerald-50 mt-3 leading-relaxed">
+                            Crafted from 100% recycled stainless steel. Lab-tested to keep drinks icy cold all day. Over 50,000 students have already switched to save 12 million plastic bottles!
+                        </p>
+                        <div class="mt-6 flex flex-wrap gap-2">
+                            <span class="font-en text-xs bg-white/20 px-2.5 py-1 rounded-lg">#EcoFriendly</span>
+                            <span class="font-en text-xs bg-white/20 px-2.5 py-1 rounded-lg">#EffortlessStyle</span>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/25 flex items-center justify-between">
+                            <span class="font-en font-bold bg-amber-300 text-emerald-950 px-4 py-2 rounded-xl text-sm shadow">
+                                Switch today! Get 20% Off
+                            </span>
+                            <button onclick="speakText('Ditch Single-Use Plastic. Stay Cold for 24 Hours! Crafted from 100 percent recycled stainless steel. Switch today!')" class="text-xs bg-white/20 hover:bg-white/30 px-3 py-2 rounded-xl font-semibold">
+                                🔊 ฟังเสียง
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Breakdown List -->
+                    <div class="lg:col-span-7 space-y-3 text-sm">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex gap-3">
+                            <span class="font-bold text-indigo-700 shrink-0 w-36">1. Headline / Hook</span>
+                            <span class="text-slate-700 font-en">“Ditch Single-Use Plastic. Stay Cold for 24 Hours!” (ดึงดูดใจและบอกจุดเด่นทันที)</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex gap-3">
+                            <span class="font-bold text-indigo-700 shrink-0 w-36">2. Target & Context</span>
+                            <span class="text-slate-700">นักเรียน/นักศึกษาที่พกขวดน้ำไปโรงเรียน ตอบโจทย์กระแสลดขยะพลาสติก</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex gap-3">
+                            <span class="font-bold text-indigo-700 shrink-0 w-36">3. Claim & Evidence</span>
+                            <span class="text-slate-700">สแตนเลสรีไซเคิล 100% • ผ่านการทดสอบเก็บความเย็น 24 ชม. • นักเรียนกว่า 50,000 คนเปลี่ยนมาใช้แล้ว</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex gap-3">
+                            <span class="font-bold text-sky-700 shrink-0 w-36">4. Rhetorical Appeal</span>
+                            <span class="text-slate-700"><strong>Logos</strong> (ตัวเลข 24 ชม., 100%, 12 ล้านขวด) + <strong>Pathos</strong> (ความภูมิใจที่ได้ช่วยโลก)</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex gap-3">
+                            <span class="font-bold text-sky-700 shrink-0 w-36">5. Loaded Language</span>
+                            <span class="text-slate-700 font-en">“Ditch” (เลิกใช้เด็ดขาด), “icy cold”, “eco-friendly”, โทนสีเขียวสะอาดตา</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex gap-3">
+                            <span class="font-bold text-sky-700 shrink-0 w-36">6. Call to Action</span>
+                            <span class="text-slate-700 font-en font-semibold">“Switch today! Get 20% Off”</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: VOCABULARY HUB ================= -->
+        <section id="panel-vocab" class="tab-panel hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                        <span>🔊</span> คลังคำศัพท์ยากประจำหน่วย (Vocabulary Hub)
+                    </h2>
+                    <p class="text-slate-600 text-sm mt-1">กดปุ่ม <strong>“ฟังเสียง”</strong> เพื่อให้ระบบออกเสียงภาษาอังกฤษที่ถูกต้อง สามารถกดฟังซ้ำได้ไม่จำกัด</p>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 self-start sm:self-center">
+                    ทั้งหมด 12 คำศัพท์สำคัญ
+                </span>
+            </div>
+
+            <div id="vocabGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ================= TAB 5: INTERACTIVE EXERCISE ================= -->
+        <section id="panel-exercise" class="tab-panel hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+                    <div>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">แบบฝึกหัดทบทวนความเข้าใจ</span>
+                        <h2 class="text-2xl font-bold text-slate-900 mt-2">วิเคราะห์กลวิธีโฆษณา & องค์ประกอบ (5 ข้อ)</h2>
+                    </div>
+                    <div class="text-sm text-slate-600 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200">
+                        ผู้ทำแบบฝึกหัด: <strong class="student-display text-indigo-700">ยังไม่ระบุชื่อ</strong>
+                    </div>
+                </div>
+                <p class="text-slate-600 text-sm">อ่านข้อความโฆษณาแต่ละข้อแล้วเลือกคำตอบที่ถูกต้องที่สุด จากนั้นกด “ตรวจคำตอบและสร้างบัตรคะแนน” เพื่อแคปหน้าจอส่งครู</p>
+            </div>
+
+            <div id="exerciseContainer" class="space-y-5">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                <button onclick="submitExercise()" class="px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-lg transition flex items-center gap-2">
+                    <span>✅</span> ตรวจคำตอบและแสดงบัตรคะแนน
+                </button>
+                <button onclick="resetExercise()" class="px-6 py-3.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold transition">
+                    ทำใหม่อีกครั้ง
+                </button>
+            </div>
+
+            <!-- Score Card for Exercise (Screenshot Friendly) -->
+            <div id="exerciseScoreCard" class="hidden mt-8 rounded-3xl overflow-hidden shadow-xl border-2 border-indigo-200 bg-white max-w-2xl mx-auto">
+                <div class="score-badge-bg p-6 text-white text-center">
+                    <p class="text-xs font-semibold uppercase tracking-widest opacity-90">หลักฐานการส่งคะแนนแบบฝึกหัด • รายวิชา อ30222</p>
+                    <h3 class="text-2xl font-extrabold mt-1">Persuasion & Rhetoric (Exercise)</h3>
+                    <p class="text-xs opacity-85 mt-1">โรงเรียนเตรียมอุดมศึกษาน้อมเกล้านครราชสีมา</p>
+                </div>
+                <div class="p-6 sm:p-8 text-center space-y-4">
+                    <div class="inline-flex items-center justify-center w-28 h-28 rounded-full bg-indigo-50 border-4 border-indigo-500">
+                        <div>
+                            <div id="exScoreNum" class="text-4xl font-extrabold text-indigo-700">0/5</div>
+                            <div class="text-xs font-semibold text-indigo-500">คะแนนที่ได้</div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-sm space-y-1.5 text-left">
+                        <div><span class="text-slate-500">ชื่อ-นามสกุล:</span> <strong id="exCardName" class="text-slate-900">-</strong></div>
+                        <div class="flex gap-6">
+                            <div><span class="text-slate-500">ชั้น:</span> <strong id="exCardClass" class="text-slate-900">-</strong></div>
+                            <div><span class="text-slate-500">เลขที่:</span> <strong id="exCardNo" class="text-slate-900">-</strong></div>
+                        </div>
+                        <div><span class="text-slate-500">วันเวลาที่ส่ง:</span> <strong id="exCardTime" class="text-slate-700">-</strong></div>
+                    </div>
+                    <p class="text-xs text-slate-500">📸 แคปหน้าจอบัตรคะแนนนี้ส่งครูผู้สอน (นางสาวภิญญาพัชญ์ คบด่านกลาง)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 6: POST-TEST ================= -->
+        <section id="panel-posttest" class="tab-panel hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+                    <div>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-100 text-indigo-700">แบบทดสอบหลังเรียน (Post-Test)</span>
+                        <h2 class="text-2xl font-bold text-slate-900 mt-2">แบบทดสอบหลากหลายรูปแบบ (10 ข้อ)</h2>
+                    </div>
+                    <div class="text-sm text-slate-600 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200">
+                        ผู้เข้าสอบ: <strong class="student-display text-indigo-700">ยังไม่ระบุชื่อ</strong>
+                    </div>
+                </div>
+                <p class="text-slate-600 text-sm">ประกอบด้วยข้อสอบวิเคราะห์โฆษณา, การเลือกองค์ประกอบที่ถูกต้อง, และสถานการณ์สมมติ เมื่อทำเสร็จกดส่งข้อสอบเพื่อรับบัตรคะแนน</p>
+            </div>
+
+            <div id="posttestContainer" class="space-y-5">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                <button onclick="submitPosttest()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-700 hover:to-sky-700 text-white font-bold shadow-lg transition flex items-center gap-2">
+                    <span>🏆</span> ส่งข้อสอบและออกบัตรรายงานคะแนน
+                </button>
+                <button onclick="resetPosttest()" class="px-6 py-3.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold transition">
+                    ล้างคำตอบ / สอบใหม่
+                </button>
+            </div>
+
+            <!-- Score Card for Post-Test (Screenshot Friendly) -->
+            <div id="posttestScoreCard" class="hidden mt-8 rounded-3xl overflow-hidden shadow-2xl border-2 border-sky-300 bg-white max-w-2xl mx-auto">
+                <div class="bg-gradient-to-r from-indigo-800 via-indigo-600 to-sky-600 p-6 text-white text-center">
+                    <p class="text-xs font-semibold uppercase tracking-widest opacity-90">บัตรรายงานผลแบบทดสอบหลังเรียน (Post-Test) • อ30222</p>
+                    <h3 class="text-2xl font-extrabold mt-1">หน่วยที่ 3: Persuasion & Rhetoric</h3>
+                    <p class="text-xs opacity-85 mt-1">ครูผู้สอน: นางสาวภิญญาพัชญ์ คบด่านกลาง • โรงเรียนเตรียมอุดมศึกษาน้อมเกล้านครราชสีมา</p>
+                </div>
+                <div class="p-6 sm:p-8 text-center space-y-5">
+                    <div class="inline-flex items-center justify-center w-32 h-32 rounded-full bg-sky-50 border-4 border-sky-500 shadow-inner">
+                        <div>
+                            <div id="ptScoreNum" class="text-4xl font-extrabold text-sky-700">0/10</div>
+                            <div id="ptPercent" class="text-xs font-bold text-indigo-600 mt-0.5">0%</div>
+                        </div>
+                    </div>
+                    <div id="ptFeedback" class="text-base font-bold text-emerald-700"></div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-sm space-y-1.5 text-left">
+                        <div><span class="text-slate-500">ชื่อ-นามสกุล:</span> <strong id="ptCardName" class="text-slate-900">-</strong></div>
+                        <div class="flex gap-6">
+                            <div><span class="text-slate-500">ชั้น:</span> <strong id="ptCardClass" class="text-slate-900">-</strong></div>
+                            <div><span class="text-slate-500">เลขที่:</span> <strong id="ptCardNo" class="text-slate-900">-</strong></div>
+                        </div>
+                        <div><span class="text-slate-500">วันเวลาที่บันทึก:</span> <strong id="ptCardTime" class="text-slate-700">-</strong></div>
+                    </div>
+                    <p class="text-xs text-slate-500">📸 กรุณาแคปหน้าจอบัตรรายงานคะแนนนี้ส่งให้ครูผู้สอนในช่องทางที่กำหนด</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 px-4 text-center text-xs text-slate-500">
+        <p class="font-semibold text-slate-700">รายวิชาการอ่านภาษาอังกฤษเชิงวิจารณ์ (อ30222) • ชั้นมัธยมศึกษาปีที่ 4</p>
+        <p class="mt-1">จัดทำโดย นางสาวภิญญาพัชญ์ คบด่านกลาง (ครู วิทยฐานะชำนาญการพิเศษ) โรงเรียนเตรียมอุดมศึกษาน้อมเกล้านครราชสีมา</p>
+    </footer>
+
+    <script>
+        // ================= STATE & DATA =================
+        const vocabData = [
+            { word: "Ethos", pos: "n.", ipa: "/ˈiː.θɒs/", th: "ความน่าเชื่อถือ / การอ้างผู้เชี่ยวชาญ", ex: "Ethos builds trust by featuring real doctors and certified experts." },
+            { word: "Pathos", pos: "n.", ipa: "/ˈpeɪ.θɒs/", th: "อารมณ์ / ความรู้สึก", ex: "Pathos appeals to the audience's emotions like love, fear, or hope." },
+            { word: "Logos", pos: "n.", ipa: "/ˈləʊ.ɡɒs/", th: "เหตุผล / สถิติ / ตัวเลข", ex: "Logos uses statistics, facts, and lab results to prove a claim." },
+            { word: "persuasion", pos: "n.", ipa: "/pərˈsweɪ.ʒən/", th: "การโน้มน้าวใจ / การจูงใจ", ex: "Good ads rely on smart persuasion rather than forcing people to buy." },
+            { word: "rhetoric", pos: "n.", ipa: "/ˈret.ər.ɪk/", th: "วาทศิลป์ / ศิลปะการใช้ภาษาเพื่อจูงใจ", ex: "The speaker used powerful rhetoric to win the audience's trust." },
+            { word: "credibility", pos: "n.", ipa: "/ˌkred.əˈbɪl.ə.ti/", th: "ความน่าเชื่อถือ (หัวใจของ Ethos)", ex: "Doctor endorsements increase a skincare brand's credibility." },
+            { word: "dermatologist", pos: "n.", ipa: "/ˌdɜː.məˈtɒl.ə.dʒɪst/", th: "แพทย์ผู้เชี่ยวชาญด้านผิวหนัง", ex: "This cleanser is recommended by 9 out of 10 dermatologists." },
+            { word: "clinically proven", pos: "phr.", ipa: "/ˈklɪn.ɪ.kli ˈpruː.vən/", th: "ผ่านการพิสูจน์ทางคลินิกแล้ว", ex: "The toothpaste is clinically proven to reduce sensitivity." },
+            { word: "sensitivity", pos: "n.", ipa: "/ˌsen.sɪˈtɪv.ə.ti/", th: "อาการเสียวฟัน / ความไวต่อความรู้สึก", ex: "Switch to this formula to stop tooth sensitivity in 7 days." },
+            { word: "inherit", pos: "v.", ipa: "/ɪnˈher.ɪt/", th: "รับมรดก / สืบทอด", ex: "Will you let your children inherit a dying sea?" },
+            { word: "bandwagon", pos: "n.", ipa: "/ˈbændˌwæɡ.ən/", th: "กระแสนิยม / การทำตามคนส่วนใหญ่", ex: "The ad uses the bandwagon effect by saying millions already joined." },
+            { word: "target audience", pos: "n.", ipa: "/ˈtɑː.ɡɪt ˈɔː.di.əns/", th: "กลุ่มเป้าหมาย", ex: "Our target audience is high school students who love eco-friendly items." },
+            { word: "loaded language", pos: "n.", ipa: "/ˈləʊ.dɪd ˈlæŋ.ɡwɪdʒ/", th: "ภาษาที่เร้าอารมณ์ความรู้สึกอย่างรุนแรง", ex: "Words like 'revolutionary' and 'effortless' are loaded language." },
+            { word: "revolutionary", pos: "adj.", ipa: "/ˌrev.əˈluː.ʃən.ər.i/", th: "ที่ปฏิวัติวงการ / แปลกใหม่สุด ๆ", ex: "Introducing our revolutionary solar-powered backpack!" },
+            { word: "call to action", pos: "n.", ipa: "/kɔːl tuː ˈæk.ʃən/", th: "ประโยคกระตุ้นให้ลงมือทำทันที (CTA)", ex: "Every effective ad ends with a clear call to action like 'Buy now!'." }
+        ];
+
+        const exerciseData = [
+            {
+                q: "1. อ่านข้อความโฆษณา: “Recommended by 9 out of 10 dentists worldwide.” ข้อความนี้ใช้กลวิธีใดชัดเจนที่สุด?",
+                options: ["Pathos เท่านั้น", "Ethos และ Logos", "Bandwagon เท่านั้น", "Call to Action"],
+                answer: 1,
+                explain: "อ้างอิงทันตแพทย์ = Ethos (ความน่าเชื่อถือ) และใช้ตัวเลข 9 ใน 10 = Logos (สถิติ/เหตุผล)"
+            },
+            {
+                q: "2. “Don't let your family drink unsafe water. Protect the ones you love today.” ประโยคนี้เน้นการใช้ Appeal ด้านใด?",
+                options: ["Logos", "Ethos", "Pathos", "Statistics"],
+                answer: 2,
+                explain: "เล่นกับความรักและความห่วงใยความปลอดภัยของครอบครัว จึงเป็น Pathos (อารมณ์ความรู้สึก)"
+            },
+            {
+                q: "3. ส่วนใดใน Ad Anatomy ที่ทำหน้าที่ “กระตุ้นให้ผู้ชมลงมือทำทันที” เช่น “Try it free for 14 days!”?",
+                options: ["Headline / Hook", "Target Audience", "Loaded Language", "Call to Action (CTA)"],
+                answer: 3,
+                explain: "CTA (Call to Action) คือประโยคเชิญชวนหรือกระตุ้นให้เกิดการกระทำทันที"
+            },
+            {
+                q: "4. ข้อใดคือตัวอย่างของ Loaded Language ที่นิยมใช้ในโฆษณาเพื่อเร้าความรู้สึก?",
+                options: ["blue, plastic, box", "revolutionary, effortless, instant", "table, chair, floor", "monday, tuesday, wednesday"],
+                answer: 1,
+                explain: "คำว่า revolutionary, effortless, instant เป็นคำที่มีน้ำหนักทางอารมณ์เชิงบวกสูง"
+            },
+            {
+                q: "5. “Join over 2 million teens already using StudyMate!” โฆษณานี้ใช้กลวิธีใดร่วมด้วย?",
+                options: ["Bandwagon (กระแสคนส่วนใหญ่)", "Doctor endorsement", "Scientific formula", "Eco-friendly appeal"],
+                answer: 0,
+                explain: "การบอกว่ามีวัยรุ่นกว่า 2 ล้านคนใช้แล้ว เป็นการกระตุ้นให้ทำตามคนส่วนใหญ่ (Bandwagon)"
+            }
+        ];
+
+        const posttestData = [
+            {
+                q: "1. [Rhetorical Triangle] ข้อใดจับคู่คำศัพท์กับความหมายได้ถูกต้องที่สุด?",
+                options: ["Ethos = ตัวเลขและสถิติ", "Pathos = อารมณ์และความรู้สึก", "Logos = ดาราและผู้เชี่ยวชาญ", "Ethos = การกระตุ้นให้ซื้อทันที"],
+                answer: 1
+            },
+            {
+                q: "2. [Ad Analysis] “Clinically proven to reduce acne by 85% in just 2 weeks.” ตัวเลข 85% และ 2 weeks จัดเป็นองค์ประกอบใด?",
+                options: ["Pathos", "Loaded Language", "Logos (Evidence / Statistics)", "Target Audience"],
+                answer: 2
+            },
+            {
+                q: "3. [Writing Situation’s Effect] เพราะเหตุใดโฆษณายุคปัจจุบันจึงนิยมขาย “ความรักษ์โลก (Eco-friendly)” และ “ไลฟ์สไตล์” มากกว่าบอกคุณสมบัติสินค้าตรง ๆ?",
+                options: ["เพราะกฎหมายห้ามบอกคุณสมบัติสินค้า", "เพราะบริบทสังคมและความใส่ใจของผู้บริโภคยุคใหม่เปลี่ยนไป", "เพราะคำศัพท์ด้านคุณสมบัติหายากเกินไป", "เพราะสินค้าสมัยใหม่ไม่มีคุณสมบัติที่ดี"],
+                answer: 1
+            },
+            {
+                q: "4. [Ad Anatomy] ในการสร้างโฆษณา ส่วนใดที่ผู้รับสารควรเห็นและสะดุดตาภายใน “3 วินาทีแรก”?",
+                options: ["Headline / Hook", "Body Copy", "Footnote", "Bibliography"],
+                answer: 0
+            },
+            {
+                q: "5. [Scenario] หากคุณต้องโฆษณา “แอปช่วยจำศัพท์ภาษาอังกฤษสำหรับนักเรียน ม.4” ข้อใดคือการระบุ Target Audience ที่ชัดเจนที่สุด?",
+                options: ["ทุกคนบนโลกใบนี้", "ผู้สูงอายุที่เกษียณแล้ว", "นักเรียนชั้น ม.4 ที่ต้องการเตรียมสอบภาษาอังกฤษ", "นักบินและวิศวกร"],
+                answer: 2
+            },
+            {
+                q: "6. [Ad Analysis] “Every minute, one truckload of plastic enters our ocean. Will you let your children inherit a dying sea?” คำว่า “dying sea” มีจุดประสงค์เพื่ออะไร?",
+                options: ["ให้ข้อมูลทางวิทยาศาสตร์ที่แม่นยำ", "สร้างภาพทางอารมณ์ให้เกิดความรู้สึกสูญเสียและอยากลงมือปกป้อง (Pathos)", "อ้างอิงความน่าเชื่อถือของแบรนด์ (Ethos)", "บอกวิธีสั่งซื้อสินค้า (CTA)"],
+                answer: 1
+            },
+            {
+                q: "7. [Call to Action] ข้อใดเป็น Call to Action (CTA) ที่มีประสิทธิภาพที่สุดสำหรับโฆษณาแก้วเก็บความเย็น?",
+                options: ["Glass is made from sand.", "Order your EcoBottle today and get 20% off!", "This bottle is green and heavy.", "People drink water every day."],
+                answer: 1
+            },
+            {
+                q: "8. [Loaded Language] คำใดต่อไปนี้ช่วยเพิ่มความน่าดึงดูดใจให้โฆษณาเครื่องใช้ไฟฟ้าได้ดีที่สุด?",
+                options: ["Normal", "Effortless", "Average", "Slow"],
+                answer: 1
+            },
+            {
+                q: "9. [Ethics & Responsibility] ในสัปดาห์ที่ 3 การนำเสนอโฆษณาที่ “มีความรับผิดชอบต่อสังคม (Honest/Responsible Ad)” ควรมีลักษณะอย่างไร?",
+                options: ["อ้างสรรพคุณเกินจริงเพื่อให้ขายได้มากที่สุด", "ใช้ตัวเลขและหลักฐานที่สมเหตุสมผล ไม่หลอกลวงผู้บริโภค", "คัดลอกโฆษณาของแบรนด์อื่นมาทั้งหมด", "เน้นใช้คำข่มขู่ให้ผู้ซื้อรู้สึกกลัวตลอดเวลา"],
+                answer: 1
+            },
+            {
+                q: "10. [Integration] ข้อใดเรียงลำดับโครงสร้างโฆษณาจากต้นจนจบได้เหมาะสมที่สุด?",
+                options: ["CTA → Body Copy → Headline", "Headline / Hook → Body Copy (Claim & Evidence) → Call to Action (CTA)", "Evidence → Headline → ไม่มี CTA", "Target Audience → ข้อมูลเท็จ → โลโก้"],
+                answer: 1
+            }
+        ];
+
+        // ================= UTILITIES =================
+        function showToast(msg, icon = "💡") {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            document.getElementById('toastIcon').textContent = icon;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 2800);
+        }
+
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) {
+                showToast("เบราว์เซอร์นี้ไม่รองรับระบบอ่านออกเสียง", "⚠️");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+            showToast(`กำลังออกเสียง: "${text.length > 32 ? text.slice(0, 32) + '...' : text}"`, "🔊");
+        }
+
+        function updateStudentProfile() {
+            const name = document.getElementById('studentName').value.trim() || "ยังไม่ระบุชื่อ";
+            const cls = document.getElementById('studentClass').value;
+            const no = document.getElementById('studentNumber').value.trim() || "-";
+            document.querySelectorAll('.student-display').forEach(el => {
+                el.textContent = `${name} (${cls} เลขที่ ${no})`;
+            });
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('tab-active');
+                b.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            document.getElementById(`panel-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function getFormattedNow() {
+            const now = new Date();
+            return now.toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
+        }
+
+        // ================= RENDER CONTENT =================
+        function renderVocab() {
+            const container = document.getElementById('vocabGrid');
+            container.innerHTML = vocabData.map((item) => `
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm card-hover flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="font-en text-lg font-extrabold text-indigo-700 leading-tight">${item.word}</h3>
+                                <div class="text-xs text-slate-400 font-en mt-0.5">${item.pos} • ${item.ipa}</div>
+                            </div>
+                            <button onclick="speakText('${item.word.replace(/'/g, "\\'")}')"
+                                class="shrink-0 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1 border border-indigo-200">
+                                🔊 ฟังเสียง
+                            </button>
+                        </div>
+                        <p class="text-sm font-bold text-slate-800 mt-3">${item.th}</p>
+                        <div class="mt-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                            <p class="font-en text-xs text-slate-600 italic leading-relaxed">“${item.ex}”</p>
+                            <button onclick="speakText('${item.ex.replace(/'/g, "\\'")}')" class="mt-1.5 text-[11px] font-semibold text-sky-600 hover:text-sky-800 flex items-center gap-1">
+                                ▶ ฟังประโยคตัวอย่าง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderExercise() {
+            const container = document.getElementById('exerciseContainer');
+            container.innerHTML = exerciseData.map((item, idx) => `
+                <div id="ex-q-${idx}" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">${item.q}</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-indigo-50/60 cursor-pointer transition">
+                                <input type="radio" name="ex_${idx}" value="${oIdx}" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500">
+                                <span class="text-sm text-slate-700">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="ex-feedback-${idx}" class="hidden text-xs p-3 rounded-xl"></div>
+                </div>
+            `).join('');
+        }
+
+        function renderPosttest() {
+            const container = document.getElementById('posttestContainer');
+            container.innerHTML = posttestData.map((item, idx) => `
+                <div id="pt-q-${idx}" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="font-bold text-slate-900 text-sm sm:text-base">${item.q}</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-sky-50/60 cursor-pointer transition">
+                                <input type="radio" name="pt_${idx}" value="${oIdx}" class="w-4 h-4 text-sky-600 focus:ring-sky-500">
+                                <span class="text-sm text-slate-700">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ================= GRADING LOGIC =================
+        function submitExercise() {
+            const name = document.getElementById('studentName').value.trim();
+            if (!name) {
+                showToast("กรุณากรอกชื่อ-นามสกุล ด้านบนก่อนส่งคะแนนครับ", "⚠️");
+                document.getElementById('studentName').focus();
+                return;
+            }
+            let score = 0;
+            exerciseData.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="ex_${idx}"]:checked`);
+                const fb = document.getElementById(`ex-feedback-${idx}`);
+                fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'bg-rose-50', 'text-rose-800');
+                if (selected && Number(selected.value) === item.answer) {
+                    score++;
+                    fb.classList.add('bg-emerald-50', 'text-emerald-800');
+                    fb.innerHTML = `<strong>✅ ถูกต้อง!</strong> ${item.explain}`;
+                } else {
+                    fb.classList.add('bg-rose-50', 'text-rose-800');
+                    fb.innerHTML = `<strong>❌ ยังไม่ถูก:</strong> คำตอบที่ถูกคือ “${item.options[item.answer]}” — ${item.explain}`;
+                }
+            });
+
+            document.getElementById('exScoreNum').textContent = `${score}/${exerciseData.length}`;
+            document.getElementById('exCardName').textContent = name;
+            document.getElementById('exCardClass').textContent = document.getElementById('studentClass').value;
+            document.getElementById('exCardNo').textContent = document.getElementById('studentNumber').value.trim() || "-";
+            document.getElementById('exCardTime').textContent = getFormattedNow();
+            const card = document.getElementById('exerciseScoreCard');
+            card.classList.remove('hidden');
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(`ตรวจแบบฝึกหัดเรียบร้อย ได้ ${score}/${exerciseData.length} คะแนน!`, "🎉");
+        }
+
+        function resetExercise() {
+            document.querySelectorAll('input[name^="ex_"]').forEach(r => r.checked = false);
+            exerciseData.forEach((_, idx) => document.getElementById(`ex-feedback-${idx}`).classList.add('hidden'));
+            document.getElementById('exerciseScoreCard').classList.add('hidden');
+            showToast("ล้างคำตอบแบบฝึกหัดแล้ว", "🔄");
+        }
+
+        function submitPosttest() {
+            const name = document.getElementById('studentName').value.trim();
+            if (!name) {
+                showToast("กรุณากรอกชื่อ-นามสกุล ด้านบนก่อนส่งข้อสอบครับ", "⚠️");
+                document.getElementById('studentName').focus();
+                return;
+            }
+            let score = 0;
+            let answered = 0;
+            posttestData.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="pt_${idx}"]:checked`);
+                if (selected) {
+                    answered++;
+                    if (Number(selected.value) === item.answer) score++;
+                }
+            });
+            if (answered < posttestData.length) {
+                showToast(`คุณทำไป ${answered}/${posttestData.length} ข้อ กรุณาทำข้อที่เหลือให้ครบก่อนส่ง`, "⚠️");
+                return;
+            }
+
+            const pct = Math.round((score / posttestData.length) * 100);
+            document.getElementById('ptScoreNum').textContent = `${score}/${posttestData.length}`;
+            document.getElementById('ptPercent').textContent = `${pct}%`;
+            document.getElementById('ptFeedback').textContent =
+                pct >= 80 ? "🌟 ยอดเยี่ยมมาก! เข้าใจเรื่อง Persuasion & Rhetoric ได้อย่างลึกซึ้ง" :
+                pct >= 60 ? "👍 ผ่านเกณฑ์ดีมาก ลองทบทวนคำศัพท์และตัวอย่างโฆษณาเพิ่มเติมได้นะ" :
+                "💪 ลองทบทวนเนื้อหาสัปดาห์ที่ 1–2 แล้วลองสอบใหม่อีกครั้งนะครับ";
+
+            document.getElementById('ptCardName').textContent = name;
+            document.getElementById('ptCardClass').textContent = document.getElementById('studentClass').value;
+            document.getElementById('ptCardNo').textContent = document.getElementById('studentNumber').value.trim() || "-";
+            document.getElementById('ptCardTime').textContent = getFormattedNow();
+            const card = document.getElementById('posttestScoreCard');
+            card.classList.remove('hidden');
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(`บันทึกคะแนนสอบเรียบร้อย ได้ ${score}/${posttestData.length} คะแนน!`, "🏆");
+        }
+
+        function resetPosttest() {
+            document.querySelectorAll('input[name^="pt_"]').forEach(r => r.checked = false);
+            document.getElementById('posttestScoreCard').classList.add('hidden');
+            showToast("ล้างคำตอบข้อสอบแล้ว", "🔄");
+        }
+
+        // ================= INIT =================
+        window.onload = function () {
+            renderVocab();
+            renderExercise();
+            renderPosttest();
+            updateStudentProfile();
+        };
+    </script>
+</body>
+</html>
